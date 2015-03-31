@@ -52,14 +52,14 @@ ASP.NET Web Forms is the original browser-based application development API for 
 * Make sure [http://www.iis.net/configreference/system.webserver/tracing tracing] is turned off.
 * While viewstate isn't always appropriate for web development, using it can provide CSRF mitigation. To make the ViewState protect against CSRF attacks you need to set the [http://msdn.microsoft.com/en-us/library/ms972969.aspx#securitybarriers_topic2 ViewStateUserKey]:
 
- ```java
+```java
  protected override OnInit(EventArgs e) {
      base.OnInit(e); 
      ViewStateUserKey # Session.SessionID;
  } 
- ```
+```
 If you don't use Viewstate, then look to the default master page of the ASP.NET Web Forms default template for a manual anti-CSRF token using a double-submit cookie.
- ```java
+```java
  private const string AntiXsrfTokenKey # "__AntiXsrfToken";
  private const string AntiXsrfUserNameKey # "__AntiXsrfUserName";
  private string _antiXsrfTokenValue;
@@ -111,7 +111,7 @@ If you don't use Viewstate, then look to the default master page of the ASP.NET 
         }
      }
  }
- ```
+```
 * Consider [http://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security HSTS] in IIS.
 ** In the Connections pane, go to the site, application, or directory for which you want to set a custom HTTP header.
 ** In the Home pane, double-click HTTP Response Headers.
@@ -161,7 +161,7 @@ ASP.NET MVC (Model-View-Controller) is a contemporary web application framework 
 
 * Decorate controller methods using PrincipalPermission to prevent unrestricted URL access.
 * Make use of IsLocalUrl() in logon methods.
- ```java
+```java
     if (MembershipService.ValidateUser(model.UserName, model.Password)) 
     { 
         FormsService.SignIn(model.UserName, model.RememberMe); 
@@ -174,16 +174,16 @@ ASP.NET MVC (Model-View-Controller) is a contemporary web application framework 
             return RedirectToAction("Index", "Home"); 
         } 
     } 
- ```
+```
 * Use the [http://msdn.microsoft.com/en-us/library/dd492767(v#vs.108).aspx AntiForgeryToken] on every form post to prevent CSRF attacks. In the HTML:
- ```java
+```java
     <% using(Html.Form(“Form", "Update")) { %>
         <%# Html.AntiForgeryToken() %>
     <% } %>
- ```
+```
 and on the controller method:
 
- ```java
+```java
     [ValidateAntiForgeryToken]
     public ViewResult Update()
     {
@@ -215,4 +215,3 @@ and on the controller method:
 * Bill Sempf - bill.sempf(at)owasp.org
 * Troy Hunt - troyhunt(at)hotmail.com
 * Jeremy Long - jeremy.long(at)owasp.org
-
